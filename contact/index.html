@@ -98,16 +98,20 @@
     <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
 
     <label for="name">Name</label>
-    <input type="text" id="name" name="name" required>
-
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
+    <input type="text" id="name" name="name" autocomplete="name" required>
 
     <label for="phone">Phone</label>
-    <input type="tel" id="phone" name="phone" required>
+    <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" inputmode="email" autocomplete="email">
+
+    <label for="zip">Service ZIP Code</label>
+    <input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="93722" title="Enter a 5-digit ZIP code" required>
 
     <label for="service">What service do you need?</label>
-    <select id="service" name="service">
+    <select id="service" name="service" required>
+      <option value="" disabled selected>Select a service&hellip;</option>
       <option>Refrigerators</option>
       <option>Freezers</option>
       <option>Ice Makers</option>
@@ -132,7 +136,10 @@
   <div class="contact-sidebar">
     <div class="info-card">
       <h3>Call or Text</h3>
-      <p><a href="tel:5599057810">(559) 905-7810</a></p>
+      <div class="hero-actions" style="margin-bottom:0">
+        <a class="btn btn-blue" href="tel:+15599057810">Call (559) 905-7810</a>
+        <a class="btn btn-outline" href="sms:+15599057810">Text Us</a>
+      </div>
     </div>
     <div class="info-card">
       <h3>Email</h3>
